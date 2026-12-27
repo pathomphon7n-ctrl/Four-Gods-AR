@@ -3,22 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hogwarts AR</title>
+  <title>ศิษย์สี่เทพ AR</title>
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Hogwarts AR</h1>
-    <p>ตัวอย่างการเลือกบ้าน</p>
-    <div id="crest" aria-hidden="true">✦</div>
-    <p id="status" role="status">เลือกบ้านของคุณ</p>
+    <h1>ศิษย์สี่เทพ AR</h1>
+    <p>เลือกบ้านของคุณ</p>
     <div class="houses">
-      <button data-color="#992f39" aria-pressed="false">Gryffindor</button>
-      <button data-color="#976614" aria-pressed="false">Hufflepuff</button>
-      <button data-color="#305787" aria-pressed="false">Ravenclaw</button>
-      <button data-color="#196047" aria-pressed="false">Slytherin</button>
+      <button data-house="Zeus" style="--base:#522c83;--accent:#ffd572" aria-pressed="false">
+        <span aria-hidden="true">⚡</span>Zeus<small>ซุส · สายฟ้า</small>
+      </button>
+      <button data-house="Poseidon" style="--base:#144e86;--accent:#d3e7ff" aria-pressed="false">
+        <span aria-hidden="true">🔱</span>Poseidon<small>โพไซดอน · น้ำ</small>
+      </button>
+      <button data-house="Hades" style="--base:#082922;--accent:#6ce4b0" aria-pressed="false">
+        <span aria-hidden="true">💀</span>Hades<small>ฮาเดส · เงา</small>
+      </button>
+      <button data-house="Ares" style="--base:#82251f;--accent:#ffb782" aria-pressed="false">
+        <span aria-hidden="true">🔥</span>Ares<small>แอรีส · ไฟ</small>
+      </button>
     </div>
+    <section id="details" aria-live="polite" hidden>
+      <h2 id="house"></h2>
+      <p id="traits"></p>
+      <strong id="spell"></strong>
+      <p id="effect"></p>
+    </section>
     <a href="ar.html">เปิดกล้อง AR</a>
     <footer><a href="credits.html">เครดิตโมเดล 3D</a></footer>
   </main>

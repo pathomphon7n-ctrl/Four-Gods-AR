@@ -1,5 +1,5 @@
 ﻿const message = document.querySelector('#status');
-document.querySelector('#house').textContent = sessionStorage.getItem('house') || '';
+document.querySelector('#house').textContent = sessionStorage.getItem('greekHouse') || '';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
