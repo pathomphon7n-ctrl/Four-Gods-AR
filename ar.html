@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สแกนการ์ด · Hogwarts AR</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/ar.js"></script>
+</head>
+<body>
+  <header class="hud">
+    <a href="index.html">กลับไปเลือกบ้าน</a>
+    <span id="house"></span>
+    <p id="status" role="status">กำลังตรวจสอบไฟล์การ์ด…</p>
+  </header>
+  <template id="scanner">
+    <a-scene mindar-image="imageTargetSrc: assets/targets/three-cards.mind; maxTrack: 3"
+             vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity id="character" mindar-image-target="targetIndex: 0" data-label="ตัวละคร"></a-entity>
+      <a-entity id="wand" mindar-image-target="targetIndex: 1" data-label="ไม้กายสิทธิ์"></a-entity>
+      <a-entity id="dummy" mindar-image-target="targetIndex: 2" data-label="หุ่นฝึก"></a-entity>
+    </a-scene>
+  </template>
+</body>
+</html>
