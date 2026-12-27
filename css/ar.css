@@ -1,0 +1,73 @@
+﻿body { display: block; overflow: hidden; background: #0b1326; height: 100%; }
+[hidden] { display: none !important; }
+a-scene[embedded] { position: fixed; inset: 0; width: 100%; height: 100%; }
+.hud, #controls {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 460px);
+  background: #0a1020eb;
+  z-index: 4;
+  border-radius: 18px;
+  text-align: center;
+  padding: 9px 12px;
+  border: 1px solid #e8c58e50;
+}
+.hud { top: max(10px, env(safe-area-inset-top)); }
+.hud nav { display: flex; align-items: center; justify-content: space-between; }
+.hud a, #controls a, #sound { margin: 0; color: #ffdfa3; font: .92rem system-ui; text-decoration: none; padding: 6px; }
+#sound { background: transparent; border: none; outline: none; }
+#status { margin: 3px 0; font-size: .94rem; }
+#controls { bottom: max(12px, env(safe-area-inset-bottom)); }
+.houses { grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 5px; }
+.houses button { font-size: clamp(.88rem, 4.1vw, 1.13rem); min-height: 44px; }
+#guide {
+  position: fixed; top: 53%; left: 50%; transform: translate(-50%,-50%); z-index: 2;
+  width: min(65vw, 44svh); aspect-ratio: 4 / 5; border-radius: 10px;
+  border: 2px dashed #fff4cdce; box-shadow: 0 0 0 100vmax #080c2030; pointer-events: none;
+}
+#announcement {
+  position: fixed; top: 25%; white-space: nowrap; left: 50%; z-index: 3; transform: translateX(-50%);
+  font: 1.45rem Georgia, serif; color: #ffe7ab; background: #131732e8;
+  padding: 8px 20px; border: 1px solid gold; border-radius: 24px; pointer-events: none;
+}
+
+.hud, #controls, #controls * { box-sizing: border-box; }
+#controls { max-height: 46dvh; overflow-y: auto; }
+#tabs, #offers, #spells { display: grid; gap: 7px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#tabs { margin: 0 0 9px; }
+#tabs button, #redraw {
+  border: none; background: transparent; font: 600 .9rem system-ui;
+  color: #ffda94; padding: 7px 2px; border-radius: 7px;
+}
+#tabs button[aria-pressed="true"] { background: #ffdf9d; outline: none; color: #15213b; }
+#controls button:disabled { opacity: .48; cursor: default; }
+#offers button, #spells button {
+  font: .86rem system-ui; padding: 6px 2px; min-height: 42px;
+  border: 1px solid var(--tone); color: #fff4d9;
+  background: color-mix(in srgb, var(--tone) 15%, #0a152e);
+}
+#offers img { display: block; height: min(11dvh, 90px); margin: 0 auto 4px; }
+#spells { grid-template-columns: 1fr 1fr; }
+#spells button:last-child { grid-column: 1/-1; color: var(--tone); font: bold 1.05rem Georgia, serif; }
+#requirements { margin: 3px 0 6px; color: #ffde94; font-size: .94rem; }
+@media (orientation:landscape) {
+  .hud { top: max(4px, env(safe-area-inset-top)); padding: 3px 12px; display:flex; justify-content:center; align-items:center; width:fit-content; gap: 12px; }
+  .hud a, #sound, #status { font-size: .8rem; }
+  #controls { bottom: max(4px, env(safe-area-inset-bottom)); width: min(94%, 820px); padding: 6px 10px; display: flex; align-items: center; gap: 10px; }
+  #tabs { display:flex; flex-direction:column; min-width: 74px; margin: 0; gap: 2px; }
+  #tabs button { padding: 2px 6px; font-size: .8rem; }
+  #character-panel, #wand-panel, #dummy-panel { flex: 1; }
+  #wand-panel { display: flex; gap: 6px; }
+  #offers { flex:1; }
+  #offers img { height: 42px; display:inline-block; vertical-align:middle; margin:0 5px 0 0; }
+  #spells { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #spells button:last-child { grid-column:auto; font-size: .81rem; }
+  #spells button { font-size: .8rem; min-height: 39px; padding: 2px 3px; }
+  #requirements { font-size: .8rem; margin:0 0 4px; }
+  #announcement { top: 15%; font-size: 1rem; }
+  #character-panel { display:flex; align-items:center; gap:10px; }
+  .mages, .houses { flex: 1; margin: 0; }
+  .houses { flex: 1.6; }
+  .mages button, .houses button { font-size: .84rem; }
+}

@@ -2,19 +2,57 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>สแกนการ์ด · ศิษย์สี่เทพ AR</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ar.css">
+  <script defer src="js/mages.js"></script>
+  <script defer src="js/wands.js"></script>
+  <script defer src="js/training.js"></script>
   <script defer src="js/ar.js"></script>
 </head>
 <body>
   <header class="hud">
-    <a href="index.html">กลับไปเลือกบ้าน</a>
-    <span id="house"></span>
-    <p id="status" role="status">กำลังตรวจสอบไฟล์การ์ด…</p>
+    <nav>
+      <a href="index.html">‹ หน้าแรก</a>
+      <a href="card.html">ดูการ์ด</a>
+      <button id="sound" aria-pressed="true">เสียงเปิด</button>
+    </nav>
+    <p id="status" role="status">กำลังเปิดกล้อง…</p>
+    <a hidden id="retry" href="ar.html">ลองอีกครั้ง</a>
   </header>
+  <div id="guide" hidden aria-hidden="true"></div>
+  <div id="announcement" role="status" hidden></div>
+  <section id="controls" hidden aria-label="เลือกนักเวท ไม้ และคาถา">
+    <div id="tabs">
+      <button data-tab="character">1 นักเวท</button>
+      <button data-tab="wand">2 ไม้</button>
+      <button data-tab="dummy">3 คาถา</button>
+    </div>
+    <div id="character-panel">
+    <div class="mages" role="group" aria-label="ตัวละคร">
+      <button data-mage="male">นักเวทชาย</button>
+      <button data-mage="female">นักเวทหญิง</button>
+    </div>
+    <div class="houses" role="group" aria-label="เลือกบ้าน">
+      <button data-house="Zeus" style="--base:#522c83;--accent:#ffd572">Zeus</button>
+      <button data-house="Poseidon" style="--base:#144e86;--accent:#d3e7ff">Poseidon</button>
+      <button data-house="Hades" style="--base:#125641;--accent:#6ce4b0">Hades</button>
+      <button data-house="Ares" style="--base:#82251f;--accent:#ffb782">Ares</button>
+    </div>
+    </div>
+    <div id="wand-panel" hidden>
+      <div id="offers"></div>
+      <button id="redraw">สุ่มใหม่</button>
+    </div>
+    <div id="dummy-panel" hidden>
+      <p id="requirements"></p>
+      <div id="spells"></div>
+    </div>
+  </section>
   <template id="scanner">
-    <a-scene mindar-image="imageTargetSrc: assets/targets/three-cards.mind; maxTrack: 3"
+    <a-scene mindar-image="imageTargetSrc: assets/targets/three-cards.mind; maxTrack: 3; uiLoading: no; uiScanning: no; uiError: no; warmupTolerance: 2; missTolerance: 9"
+             embedded renderer="colorManagement: true; alpha: true; antialias: true"
              vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
       <a-entity id="character" mindar-image-target="targetIndex: 0" data-label="ตัวละคร"></a-entity>

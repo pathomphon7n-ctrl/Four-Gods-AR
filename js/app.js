@@ -37,6 +37,7 @@ function selectHouse(selected) {
   document.querySelector('#effect').textContent = house.effect;
   details.hidden = false;
   sessionStorage.setItem('greekHouse', name);
+  document.querySelector('#character-stage').dispatchEvent(new Event('housechange'));
 }
 
 for (const button of buttons) {
@@ -45,3 +46,23 @@ for (const button of buttons) {
   }
   button.addEventListener('click', () => selectHouse(button));
 }
+
+const mageButtons = document.querySelectorAll('[data-mage]');
+const portrait = document.querySelector('#portrait');
+const characterStage = document.querySelector('#character-stage');
+
+function chooseMage(id) {
+  sessionStorage.setItem('mage', id);
+  for (const button of mageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mage === id));
+  }
+  portrait.src = 'assets/models/characters/' + id + '.png';
+  portrait.alt = mageTypes[id].name;
+  characterStage.setAttribute('aria-label', mageTypes[id].name + ' ลากซ้ายขวาเพื่อหมุน');
+  characterStage.dispatchEvent(new Event('magechange'));
+}
+
+for (const button of mageButtons) {
+  button.addEventListener('click', () => chooseMage(button.dataset.mage));
+}
+chooseMage(currentMage());

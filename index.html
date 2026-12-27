@@ -5,11 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ศิษย์สี่เทพ AR</title>
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/mages.js"></script>
+  <script defer src="js/wands.js"></script>
   <script defer src="js/app.js"></script>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="js/preview.js"></script>
 </head>
 <body>
   <main>
     <h1>ศิษย์สี่เทพ AR</h1>
+    <div id="character-stage" tabindex="0" role="img" aria-label="ตัวละคร 3D">
+      <img id="portrait" alt="นักเวทชาย">
+    </div>
+    <div class="mages" role="group" aria-label="เลือกตัวละคร">
+      <button data-mage="male" aria-pressed="true">นักเวทชาย</button>
+      <button data-mage="female" aria-pressed="false">นักเวทหญิง</button>
+    </div>
     <p>เลือกบ้านของคุณ</p>
     <div class="houses">
       <button data-house="Zeus" style="--base:#522c83;--accent:#ffd572" aria-pressed="false">
@@ -31,8 +44,11 @@
       <strong id="spell"></strong>
       <p id="effect"></p>
     </section>
-    <a href="ar.html">เปิดกล้อง AR</a>
-    <footer><a href="credits.html">เครดิตโมเดล 3D</a></footer>
+    <div class="actions">
+      <a href="staffs.html" data-wand-link>เลือกไม้กายสิทธิ์</a>
+      <a href="ar.html">เปิดกล้อง AR</a>
+    </div>
+    <footer><a href="card.html">ดูและพิมพ์การ์ดทั้ง 3 ใบ</a> · <a href="credits.html">เครดิตโมเดล 3D</a></footer>
   </main>
 </body>
 </html>

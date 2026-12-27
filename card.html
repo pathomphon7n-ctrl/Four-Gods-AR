@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>การ์ดทั้ง 3 ใบ · ศิษย์สี่เทพ AR</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    main { width: min(96%, 1320px); }
+    h1 { font-size: 1.6rem; }
+    .cards { display: flex; justify-content: center; align-items: center; gap: 2%; margin: 16px auto; }
+    .cards img { width: min(31%, 49svh); }
+    .cards img:only-of-type { width: min(80%, 54svh); }
+    .code { width: 112px; }
+    .instructions { display: flex; justify-content: center; align-items: center; gap: 20px; text-align: left; margin: auto; max-width: 780px; }
+    p { margin: 5px 0; font-size: .96rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 14px 0; }
+    nav a { margin: 0; padding: 8px 0; }
+    button { background: #16253d; color: #ffebc2; font: inherit; padding: 8px 16px; }
+    button[aria-pressed="true"] { background: #ffdda1; color: #10172c; outline: none; }
+    [hidden] { display: none !important; }
+    .cards.single img { width: min(90%, 63svh); }
+    @media (max-width:650px) {
+      .instructions { display: block; text-align:center; }
+      button { font-size: .87rem; padding: 8px; }
+      nav { gap: 8px; }
+    }
+    @media screen and (orientation:landscape) and (max-height:550px) {
+      .cards img { width: min(31%, 72svh); }
+    }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      body { display: block; min-height: 0; background: white; color:#111a31; }
+      main { width: 100%; padding: 0; }
+      .cards { margin: 6mm 0; gap: 6mm; }
+      .cards img, .cards.single img, .cards img[hidden] { display: block !important; width: 84mm; height: 105mm; }
+      h1 { color: inherit; font-size: 17pt; }
+      .instructions { max-width: 243mm; }
+      .code { width: 33mm; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ศิษย์สี่เทพ AR · ชุดการ์ดฝึกเวท</h1>
+    <nav aria-label="เลือกภาพการ์ด">
+      <button aria-pressed="true">ทั้ง 3 ใบ</button>
+      <button aria-pressed="false">นักเวท</button>
+      <button aria-pressed="false">ไม้กายสิทธิ์</button>
+      <button aria-pressed="false">ลานฝึก</button>
+    </nav>
+    <div class="cards">
+      <img src="assets/cards/card-1.png" alt="ใบที่ 1 นักเวทแห่งโอลิมปัส">
+      <img src="assets/cards/card-2.png" alt="ใบที่ 2 ไม้กายสิทธิ์">
+      <img src="assets/cards/card-3.png" alt="ใบที่ 3 ลานฝึกคาถา">
+    </div>
+    <div class="instructions">
+      <img class="code" src="assets/cards/open-ar.png" alt="สแกน QR เพื่อเปิดกล้อง AR บนมือถือ">
+      <div>
+        <p><b>เปิดการ์ดบนอีกจอหรือพิมพ์ลงกระดาษ</b> สแกน QR ด้วยมือถือ แล้วอนุญาตให้เว็บใช้กล้อง</p>
+        <p>1. ส่องใบแรก เลือกนักเวทและบ้าน &nbsp; 2. ส่องใบที่สอง แตะเลือกไม้ 1 จาก 3 อัน</p>
+        <p>3. วางการ์ดเรียงจากซ้ายไปขวา ถือมือถือแนวนอนให้เห็นครบทั้ง 3 ใบ แล้วแตะคาถาเพื่อโจมตีหุ่นฝึก</p>
+      </div>
+    </div>
+    <nav>
+      <a href="assets/cards/cards-a4.pdf">ดาวน์โหลดชุดพิมพ์ A4</a>
+      <a href="ar.html">เปิดกล้อง AR</a>
+      <a href="index.html">หน้าแรก</a>
+    </nav>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('button');
+    const cards = document.querySelectorAll('.cards img');
+    buttons.forEach((button, index) => {
+      button.onclick = () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        document.querySelector('.cards').classList.toggle('single', index > 0);
+        cards.forEach((card, i) => { card.hidden = index > 0 && i + 1 !== index; });
+      };
+    });
+  </script>
+</body>
+</html>

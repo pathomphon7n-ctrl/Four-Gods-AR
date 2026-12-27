@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เลือกไม้กายสิทธิ์ · ศิษย์สี่เทพ AR</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staffs.css">
+  <script defer src="js/wands.js"></script>
+  <script defer src="js/staffs.js"></script>
+</head>
+<body>
+  <main class="gallery">
+    <nav><a href="index.html">‹ กลับหน้าแรก</a><span id="house"></span></nav>
+    <h1>เลือกไม้กายสิทธิ์</h1>
+    <p>แตะไม้เพื่อดูรอบด้าน แล้วเลือก 1 จาก 3 อัน</p>
+    <div class="choices" role="group" aria-label="ไม้กายสิทธิ์ที่สุ่มได้"></div>
+    <button id="redraw">↻ &nbsp;สุ่มใหม่</button>
+  </main>
+
+  <dialog aria-labelledby="wand-name">
+    <button id="close" aria-label="กลับไปดูทั้งสามอัน">×</button>
+    <div class="stage"></div>
+    <h2 id="wand-name"></h2>
+    <p id="detail"></p>
+    <button id="confirm">เลือกไม้นี้</button>
+  </dialog>
+</body>
+</html>
